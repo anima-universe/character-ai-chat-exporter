@@ -61,7 +61,21 @@ const turn = (id, at, text, human, name) => ({
 const manyTurns = (chat, count) =>
     Array.from({ length: count }, (_, i) => turn(`${chat}-${count - i}`, new Date(Date.UTC(2025, 0, 1) + (count - i) * 60000).toISOString(), `Line ${count - i}`, i % 2 === 0, i % 2 === 0 ? 'You' : 'Mira'));
 const CHARS = ['mira', 'orin', 'tess', 'kai', 'lena', 'bram'];
-const NAMES = { mira: 'Mira', orin: 'Orin', tess: 'Tess', kai: 'Kai', lena: 'Lena', bram: 'Bram' };
+const NAMES = { mira: 'Mira', orin: 'Orin', tess: 'Tess', kai: 'Kai', lena: 'Lena', bram: 'Bram', bard: 'Bard' };
+// A group chat: you, a friend and two characters, one of whom you never talked to alone.
+const ROOM = {
+    id: 'room-1', title: 'The Lantern Tavern', description: 'A night at the tavern',
+    characters: [{ id: 'mira', name: 'Mira' }, { id: 'bard', name: 'Bard' }],
+    users: [{ id: '501', username: 'you', name: 'You' }, { id: '502', username: 'kit', name: 'Kit' }],
+};
+const said = (i, text, authorId, name) => ({
+    turn_key: { chat_id: ROOM.id, turn_id: `g-${i}` }, create_time: new Date(Date.UTC(2025, 2, 1) + i * 60000).toISOString(),
+    author: { author_id: authorId, name }, primary_candidate_id: `g-${i}-a`, candidates: [{ candidate_id: `g-${i}-a`, raw_content: text }],
+});
+const roomTurns = [
+    said(4, 'A song for the road, then.', 'bard', 'Bard'), said(3, 'Evening, all.', '502', 'Kit'),
+    said(2, 'Sit by the fire.', 'mira', 'Mira'), said(1, 'Is there room for one more?', '501', 'You'),
+];
 let slow = 0;
 await context.route('https://character.ai/**', (route) => route.fulfill({ contentType: 'text/html', body: backdrop }));
 await context.route('https://neo.character.ai/**', async (route) => {
@@ -84,9 +98,13 @@ await context.route('https://neo.character.ai/**', async (route) => {
         const id = JSON.parse(route.request().postData()).external_id;
         return json({ character: { external_id: id, name: NAMES[id], greeting: 'Hi', ...(id === 'orin' && { definition: 'Keeper of the lighthouse.' }) } });
     }
+    if (p === '/murooms/') return json({ rooms: [ROOM] });
     if (p.startsWith('/turns/')) {
         const chat = p.split('/')[2];
-        return json({ turns: manyTurns(chat, 40), meta: {} });
+        if (chat !== ROOM.id) return json({ turns: manyTurns(chat, 40), meta: {} });
+        // Long enough on screen for its picture.
+        await new Promise((done) => setTimeout(done, 1200));
+        return json({ turns: roomTurns, meta: {} });
     }
     return route.fulfill({ status: 404, headers, body: '{}' });
 });
@@ -111,7 +129,10 @@ await panel.getByRole('button', { name: 'Save my chats' }).click();
 await panel.getByText(/chat 1 of 2 \(character 3 of 6\)/).waitFor({ timeout: 60000 });
 await page.screenshot({ path: join(OUT, 'screenshot-2-reading.png') });
 slow = 0;
-const download = await page.waitForEvent('download', { timeout: 120000 });
+const downloading = page.waitForEvent('download', { timeout: 120000 });
+await panel.getByText('Group chat: The Lantern Tavern (1 of 1)').waitFor({ timeout: 120000 });
+await page.screenshot({ path: join(OUT, 'screenshot-4-group-chat.png') });
+const download = await downloading;
 const saved = join(dir, download.suggestedFilename());
 await download.saveAs(saved);
 await panel.getByText('Done. Your file is in Downloads.').waitFor();
@@ -120,17 +141,31 @@ await page.screenshot({ path: join(OUT, 'screenshot-3-done.png') });
 const file = JSON.parse(readFileSync(saved, 'utf8'));
 assert.match(download.suggestedFilename(), /^character-ai-chats-\d{4}-\d{2}-\d{2}\.json$/);
 assert.equal(file.format, 'amavie.character-ai-export');
-assert.equal(file.characters.length, 6);
+assert.equal(file.characters.length, 7);
 assert.equal(file.chats.length, 12);
 assert.equal(file.chats[0].messages.length, 40);
 assert.equal(file.chats[0].messages[0].raw_content, 'Line 1');
 assert.equal(file.characters.find((c) => c.external_id === 'orin').definition, 'Keeper of the lighthouse.');
-await panel.getByText('Characters: 6 · Chats: 12 · Messages: 480').waitFor();
+// The group chat: every line oldest first, who wrote it, which lines are yours, and its characters in the list.
+assert.equal(file.group_chats.length, 1);
+const group = file.group_chats[0];
+assert.equal(group.title, 'The Lantern Tavern');
+assert.deepEqual(group.characters.map((c) => c.name), ['Mira', 'Bard']);
+assert.deepEqual(group.people.map((p) => p.name), ['You', 'Kit']);
+assert.deepEqual(group.messages.map((m) => `${m.author.name}|${m.author.is_human}|${m.author.is_me === true}|${m.raw_content}`), [
+    'You|true|true|Is there room for one more?', 'Mira|false|false|Sit by the fire.', 'Kit|true|false|Evening, all.', 'Bard|false|false|A song for the road, then.',
+]);
+assert.ok(file.characters.some((c) => c.external_id === 'bard' && c.name === 'Bard'));
+await panel.getByText('Characters: 7 · Chats: 13 · Messages: 484').waitFor();
 writeFileSync(join(OUT, 'sample-export.json'), JSON.stringify(file));
 
 const textDownload = page.waitForEvent('download');
 await panel.getByRole('button', { name: 'Also save as text' }).click();
-assert.match((await textDownload).suggestedFilename(), /\.txt$/);
+const text = await textDownload;
+assert.match(text.suggestedFilename(), /\.txt$/);
+const savedText = join(dir, text.suggestedFilename());
+await text.saveAs(savedText);
+assert.match(readFileSync(savedText, 'utf8'), /=== Group chat: The Lantern Tavern \(4\)[\s\S]*\[Characters\] Mira, Bard[\s\S]*Kit: Evening, all\./);
 assert.ok((await panel.getByRole('link', { name: 'Read it in the free viewer' }).getAttribute('href')).startsWith('https://amavie.ai/character-ai-export?utm_source=cai_exporter'));
 
 // The small tile for the store.

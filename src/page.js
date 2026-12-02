@@ -162,7 +162,10 @@ button.alt:hover { background: #30362f; }
     }
 
     function showReading(step) {
-        const line = step.step === 'reading' ? t('reading', step.name || '…', n(step.character), n(step.characters), n(step.chat), n(step.chats)) : t('finding');
+        const line =
+            step.step === 'reading' ? t('reading', step.name || '…', n(step.character), n(step.characters), n(step.chat), n(step.chats))
+            : step.step === 'group' ? t('readingGroup', step.name || '…', n(step.group), n(step.groups))
+            : t('finding');
         render(
             el('div', 'status', stopped ? t('stopping') : line),
             el('div', 'counts', step.counts ? countsLine(step.counts) : ''),
@@ -194,7 +197,7 @@ button.alt:hover { background: #30362f; }
 
     /** Saves what was read and says so; with nothing read there is no file to speak of. */
     function finish(out, problem) {
-        if (!out || (out.characters.length === 0 && out.chats.length === 0)) {
+        if (!out || (out.characters.length === 0 && core.countsOf(out).chats === 0)) {
             showIdle(problem ?? t('nothing'));
             return;
         }

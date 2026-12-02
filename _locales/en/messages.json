@@ -3,10 +3,10 @@
     "message": "Chat Exporter for Character.AI"
   },
   "description": {
-    "message": "Save your own Character.AI chats, characters and personas to a file on your computer. Nothing is uploaded."
+    "message": "Save your own Character.AI chats, group chats, characters and personas to a file on your computer. Nothing is uploaded."
   },
   "intro": {
-    "message": "Saves your chats, the characters you talked to and made, your personas and memory boxes to one file on this computer. Nothing is sent anywhere."
+    "message": "Saves your chats and group chats, the characters you talked to and made, your personas and memory boxes to one file on this computer. Nothing is sent anywhere."
   },
   "start": {
     "message": "Save my chats"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "Group chat: $NAME$ ($GROUP$ of $GROUPS$)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }

@@ -1,11 +1,12 @@
 # Chat Exporter for Character.AI
 
-Save your own Character.AI chats, the characters you talked to and made, your personas and memory boxes to one file on
-your computer. It takes minutes, where the official export [can take 3 to 4 weeks](https://amavie.ai/is-character-ai-shutting-down).
+Save your own Character.AI chats and group chats, the characters you talked to and made, your personas and memory boxes to
+one file on your computer. It takes minutes, where the official export [can take 3 to 4 weeks](https://amavie.ai/is-character-ai-shutting-down).
 The file stays on your device; nothing is uploaded anywhere.
 
 - **Read it anywhere.** One JSON file, plus plain text if you want it.
 - **Both sides labelled.** Every line says who wrote it and when, which the official export does not.
+- **Group chats too.** Every character and person in them, each line under the name it was written by.
 - **Your own characters with their definitions.** Characters made by other people come with what the site shows publicly.
 - **Stop any time.** Stop saves every chat read so far.
 
@@ -15,7 +16,7 @@ file in your browser, and the same viewer is [open source](https://github.com/an
 ## Install
 
 - Chrome, Edge, Brave and other Chromium browsers: from the [Chrome Web Store](https://chromewebstore.google.com/detail/afhbopfhnfdkaeledjfhecmngbiedknd).
-- Firefox: from Firefox Add-ons *(in review)*.
+- Firefox: from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/chat-exporter-for-character-ai/).
 - By hand: run `npm run build`, open `chrome://extensions`, turn on Developer mode, press **Load unpacked** and choose
   `dist/chrome`.
 
@@ -55,9 +56,17 @@ file in your browser, and the same viewer is [open source](https://github.com/an
       "author": { "name": "…", "is_human": true },
       "alternatives": [ "Replies you could have swiped to" ]
     } ]
+  } ],
+  "group_chats": [ {               // a group chat: its lines have the same shape, under the room's id
+    "room_id": "…", "title": "…", "characters": [ { "external_id": "…", "name": "…" } ],
+    "people": [ { "username": "…", "name": "…" } ], "message_count": 3,
+    "messages": [ { …, "author": { "name": "…", "is_human": true, "is_me": true } } ]
   } ]
 }
 ```
+
+In a group chat, `is_me` marks the lines you wrote yourself, so a reader can tell your words from other people's. The
+characters of a group chat are listed in `characters` too, so each of them can be brought over on their own.
 
 ## Develop
 

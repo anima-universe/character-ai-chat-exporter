@@ -3,10 +3,10 @@
     "message": "Character.AI용 채팅 내보내기"
   },
   "description": {
-    "message": "Character.AI의 내 채팅, 캐릭터, 페르소나를 컴퓨터의 파일로 저장합니다. 아무것도 업로드되지 않습니다."
+    "message": "Character.AI의 내 채팅, 그룹 채팅, 캐릭터, 페르소나를 컴퓨터의 파일로 저장합니다. 아무것도 업로드되지 않습니다."
   },
   "intro": {
-    "message": "내 채팅, 대화한 캐릭터와 만든 캐릭터, 페르소나, 메모리를 이 컴퓨터의 파일 하나에 저장합니다. 아무것도 전송되지 않습니다."
+    "message": "내 채팅과 그룹 채팅, 대화한 캐릭터와 만든 캐릭터, 페르소나, 메모리를 이 컴퓨터의 파일 하나에 저장합니다. 아무것도 전송되지 않습니다."
   },
   "start": {
     "message": "내 채팅 저장"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "그룹 채팅: $NAME$ ($GROUP$/$GROUPS$)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }

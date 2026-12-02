@@ -3,10 +3,10 @@
     "message": "Exportador de conversas para Character.AI"
   },
   "description": {
-    "message": "Salve suas conversas, personagens e personas do Character.AI em um arquivo no computador. Nada é enviado."
+    "message": "Salve suas conversas, conversas em grupo, personagens e personas do Character.AI em um arquivo no computador. Nada é enviado."
   },
   "intro": {
-    "message": "Salva suas conversas, os personagens com quem você falou e os que criou, suas personas e caixas de memória em um único arquivo neste computador. Nada é enviado."
+    "message": "Salva suas conversas e conversas em grupo, os personagens com quem você falou e os que criou, suas personas e caixas de memória em um único arquivo neste computador. Nada é enviado."
   },
   "start": {
     "message": "Salvar minhas conversas"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "Conversa em grupo: $NAME$ ($GROUP$ de $GROUPS$)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }

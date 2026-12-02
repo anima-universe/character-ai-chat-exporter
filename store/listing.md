@@ -15,7 +15,7 @@ each language come from `_locales/` by themselves.
 
 ## Privacy tab
 
-- **Single purpose:** Saves the user's own Character.AI chats, characters and personas to a file on the user's device.
+- **Single purpose:** Saves the user's own Character.AI chats, group chats, characters and personas to a file on the user's device.
 - **activeTab:** Lets the extension run on the Character.AI tab only after the user presses its toolbar button there.
 - **scripting:** Runs the exporter and its panel in that tab when the user presses the button.
 - **Remote code:** No. Everything that runs is in the package.
@@ -37,6 +37,7 @@ Save your own Character.AI chats to a file on your computer, in minutes. The off
 
 What you get:
 • Every chat, oldest first, with who wrote each line and when
+• Your group chats, with every character and person who wrote in them
 • The replies you could have swiped to
 • Your own characters with their definitions, and the details of the ones you talked to
 • Your personas and memory boxes
@@ -59,6 +60,7 @@ Made by Amavie. Not affiliated with, endorsed by or sponsored by Character Techn
 
 Что вы получите:
 • Все чаты по порядку, с автором и временем каждой реплики
+• Групповые чаты — со всеми персонажами и людьми, которые в них писали
 • Варианты ответов, которые можно было пролистать
 • Своих персонажей с определениями и данные тех, с кем вы говорили
 • Образы и блоки памяти
@@ -81,6 +83,7 @@ Guarda tus chats de Character.AI en un archivo en tu ordenador, en minutos. La e
 
 Qué obtienes:
 • Todos los chats en orden, con quién escribió cada línea y cuándo
+• Tus chats grupales, con cada personaje y persona que escribió en ellos
 • Las respuestas alternativas
 • Tus personajes con sus definiciones y los datos de aquellos con quienes hablaste
 • Tus personas y cuadros de memoria
@@ -103,6 +106,7 @@ Salve suas conversas do Character.AI em um arquivo no computador, em minutos. A 
 
 O que você recebe:
 • Todas as conversas em ordem, com quem escreveu cada fala e quando
+• Suas conversas em grupo, com cada personagem e pessoa que escreveu nelas
 • As respostas alternativas
 • Seus personagens com as definições e os dados daqueles com quem você falou
 • Suas personas e caixas de memória
@@ -125,6 +129,7 @@ Speichere deine Chats von Character.AI in Minuten in einer Datei auf deinem Comp
 
 Das bekommst du:
 • Alle Chats der Reihe nach, mit Autor und Zeit jeder Zeile
+• Deine Gruppenchats, mit jedem Charakter und jedem Menschen, der darin geschrieben hat
 • Die alternativen Antworten
 • Deine Charaktere mit Definition und die Angaben zu denen, mit denen du gesprochen hast
 • Deine Personas und Memory-Boxen
@@ -147,6 +152,7 @@ Enregistrez vos chats Character.AI dans un fichier sur votre ordinateur, en quel
 
 Ce que vous obtenez :
 • Tous les chats dans l’ordre, avec l’auteur et l’heure de chaque réplique
+• Vos chats de groupe, avec chaque personnage et chaque personne qui y a écrit
 • Les réponses alternatives
 • Vos personnages avec leur définition, et les informations de ceux à qui vous avez parlé
 • Vos personas et vos mémoires
@@ -169,6 +175,7 @@ Salva le tue chat di Character.AI in un file sul computer, in pochi minuti. L’
 
 Cosa ottieni:
 • Tutte le chat in ordine, con autore e ora di ogni battuta
+• Le tue chat di gruppo, con ogni personaggio e persona che ci ha scritto
 • Le risposte alternative
 • I tuoi personaggi con le definizioni e i dati di quelli con cui hai parlato
 • Le tue personas e le memorie
@@ -191,6 +198,7 @@ Character.AIの自分のチャットを、数分でパソコンのファイル�
 
 保存できるもの：
 • すべてのチャットを順番どおりに、各発言の書き手と日時つきで
+• グループチャットも、書き込んだキャラクターと人の名前つきで
 • 選ばなかった別の返事
 • 自分のキャラクターの定義と、話した相手のキャラクター情報
 • ペルソナとメモリー
@@ -213,6 +221,7 @@ Character.AI의 내 채팅을 몇 분 만에 컴퓨터의 파일로 저장하세
 
 저장되는 것:
 • 모든 채팅을 순서대로, 각 대사의 작성자와 시간까지
+• 그룹 채팅도, 그 안에서 쓴 캐릭터와 사람까지
 • 넘겨서 볼 수 있던 다른 답장
 • 내가 만든 캐릭터의 정의와 대화한 캐릭터의 정보
 • 페르소나와 메모리
@@ -235,6 +244,7 @@ Amavie 제작. Character Technologies, Inc.와 관련 없습니다. Character.AI
 
 你会得到：
 • 按顺序排列的所有聊天，每句话都标明作者和时间
+• 你的群聊，标明其中每个角色和每个人说的话
 • 可以滑动查看的其他回复
 • 你创建的角色及其定义，以及聊过的角色的信息
 • 你的人设和记忆

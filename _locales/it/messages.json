@@ -3,10 +3,10 @@
     "message": "Esporta chat per Character.AI"
   },
   "description": {
-    "message": "Salva chat, personaggi e personas di Character.AI in un file sul tuo computer. Non viene caricato nulla."
+    "message": "Salva chat, chat di gruppo, personaggi e personas di Character.AI in un file sul tuo computer. Non viene caricato nulla."
   },
   "intro": {
-    "message": "Salva le tue chat, i personaggi con cui hai parlato e quelli che hai creato, le tue personas e le memorie in un solo file su questo computer. Non viene inviato nulla."
+    "message": "Salva le tue chat e chat di gruppo, i personaggi con cui hai parlato e quelli che hai creato, le tue personas e le memorie in un solo file su questo computer. Non viene inviato nulla."
   },
   "start": {
     "message": "Salva le mie chat"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "Chat di gruppo: $NAME$ ($GROUP$ di $GROUPS$)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }

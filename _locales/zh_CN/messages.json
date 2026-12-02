@@ -3,10 +3,10 @@
     "message": "Character.AI 聊天记录导出工具"
   },
   "description": {
-    "message": "把你在 Character.AI 的聊天、角色和人设保存到电脑上的文件。不会上传任何内容。"
+    "message": "把你在 Character.AI 的聊天、群聊、角色和人设保存到电脑上的文件。不会上传任何内容。"
   },
   "intro": {
-    "message": "把你的聊天、聊过和创建的角色、人设以及记忆保存到这台电脑上的一个文件里。不会发送任何内容。"
+    "message": "把你的聊天和群聊、聊过和创建的角色、人设以及记忆保存到这台电脑上的一个文件里。不会发送任何内容。"
   },
   "start": {
     "message": "保存我的聊天"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "群聊：$NAME$（$GROUP$/$GROUPS$）",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }

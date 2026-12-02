@@ -3,10 +3,10 @@
     "message": "Exportador de chats para Character.AI"
   },
   "description": {
-    "message": "Guarda tus chats, personajes y personas de Character.AI en un archivo en tu ordenador. No se sube nada."
+    "message": "Guarda tus chats, chats grupales, personajes y personas de Character.AI en un archivo en tu ordenador. No se sube nada."
   },
   "intro": {
-    "message": "Guarda tus chats, los personajes con los que hablaste y los que creaste, tus personas y cuadros de memoria en un solo archivo en este ordenador. No se envía nada."
+    "message": "Guarda tus chats y chats grupales, los personajes con los que hablaste y los que creaste, tus personas y cuadros de memoria en un solo archivo en este ordenador. No se envía nada."
   },
   "start": {
     "message": "Guardar mis chats"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "Chat grupal: $NAME$ ($GROUP$ de $GROUPS$)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }

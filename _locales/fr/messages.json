@@ -3,10 +3,10 @@
     "message": "Export de chats pour Character.AI"
   },
   "description": {
-    "message": "Enregistrez vos chats, personnages et personas Character.AI dans un fichier sur votre ordinateur. Rien n’est envoyé."
+    "message": "Enregistrez vos chats, chats de groupe, personnages et personas Character.AI dans un fichier sur l’ordinateur. Rien n’est envoyé."
   },
   "intro": {
-    "message": "Enregistre vos chats, les personnages à qui vous avez parlé et ceux que vous avez créés, vos personas et vos mémoires dans un seul fichier sur cet ordinateur. Rien n’est envoyé."
+    "message": "Enregistre vos chats et chats de groupe, les personnages à qui vous avez parlé et ceux que vous avez créés, vos personas et vos mémoires dans un seul fichier sur cet ordinateur. Rien n’est envoyé."
   },
   "start": {
     "message": "Enregistrer mes chats"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "Chat de groupe : $NAME$ ($GROUP$ sur $GROUPS$)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }

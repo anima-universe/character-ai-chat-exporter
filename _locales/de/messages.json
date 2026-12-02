@@ -3,10 +3,10 @@
     "message": "Chat-Export für Character.AI"
   },
   "description": {
-    "message": "Speichere deine Chats, Charaktere und Personas von Character.AI in einer Datei auf deinem Computer. Kein Upload."
+    "message": "Speichere deine Chats, Gruppenchats, Charaktere und Personas von Character.AI in einer Datei auf deinem Computer. Kein Upload."
   },
   "intro": {
-    "message": "Speichert deine Chats, die Charaktere, mit denen du gesprochen und die du erstellt hast, deine Personas und Memory-Boxen in einer Datei auf diesem Computer. Nichts wird gesendet."
+    "message": "Speichert deine Chats und Gruppenchats, die Charaktere, mit denen du gesprochen und die du erstellt hast, deine Personas und Memory-Boxen in einer Datei auf diesem Computer. Nichts wird gesendet."
   },
   "start": {
     "message": "Meine Chats speichern"
@@ -36,6 +36,20 @@
         "content": "$2"
       },
       "characters": {
+        "content": "$3"
+      }
+    }
+  },
+  "readingGroup": {
+    "message": "Gruppenchat: $NAME$ ($GROUP$ von $GROUPS$)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "groups": {
         "content": "$3"
       }
     }
